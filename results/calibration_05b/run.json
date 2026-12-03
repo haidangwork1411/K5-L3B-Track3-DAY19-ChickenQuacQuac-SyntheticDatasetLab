@@ -1,0 +1,34 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "planned_samples": 6,
+  "plan": [
+    {
+      "seed": 3000,
+      "difficulty": "easy"
+    },
+    {
+      "seed": 3001,
+      "difficulty": "medium"
+    },
+    {
+      "seed": 3002,
+      "difficulty": "hard"
+    },
+    {
+      "seed": 3003,
+      "difficulty": "easy"
+    },
+    {
+      "seed": 3004,
+      "difficulty": "medium"
+    },
+    {
+      "seed": 3005,
+      "difficulty": "hard"
+    }
+  ],
+  "max_retries": 0,
+  "min_interval_seconds": 6.0,
+  "response_mime_type": "application/json",
+  "prompt_with_empty_invoice": "Reconcile this synthetic invoice, using these simulation rules (not tax law). Amounts are integer VND. Rates are decimal fractions: 0.10 means 10%, 0.05 means 5%, and 0 means 0%. Trust quantity, unit_price, discount_rate, vat_rate, invoice_id and line_id; never correct them.\nIndependently calculate each correct line_total = quantity * unit_price * (1 - discount_rate), rounded to the nearest integer with ROUND_HALF_UP (a positive x.5 rounds up). Calculate each line VAT from the correct rounded line_total * vat_rate and round each line VAT the same way. Correct subtotal is the sum of correct line totals; correct vat_amount is the sum of rounded line VAT; correct grand_total = correct subtotal + correct vat_amount. Never use a displayed computed value to calculate another expected value.\nCompare every displayed line_total, subtotal, vat_amount and grand_total to its own calculated value. Create a correction ONLY when actual != expected; never include a matching field or a field twice. actual must be the displayed integer and expected the calculated integer. If all fields match, use VALID and []; otherwise use INVALID and include every differing field exactly once. Before answering, recheck status, every mismatch and every correction.\nReturn only JSON, no Markdown: exactly {\"invoice_id\":string, \"status\":\"VALID\" or \"INVALID\", \"corrections\":[{\"field\":string, \"actual\":integer, \"expected\":integer}]}. For lines use path lines.<line_id>.line_total. Examples use separate invented invoices:\nExample A invoice: {\"invoice_id\":\"EX-A\",\"lines\":[{\"line_id\":\"L01\",\"quantity\":2,\"unit_price\":100,\"discount_rate\":\"0.10\",\"vat_rate\":\"0.10\",\"line_total\":180}],\"subtotal\":180,\"vat_amount\":18,\"grand_total\":198}\nExample A answer: {\"invoice_id\":\"EX-A\",\"status\":\"VALID\",\"corrections\":[]}\nExample B invoice: {\"invoice_id\":\"EX-B\",\"lines\":[{\"line_id\":\"L01\",\"quantity\":2,\"unit_price\":100,\"discount_rate\":\"0.10\",\"vat_rate\":\"0.10\",\"line_total\":180}],\"subtotal\":181,\"vat_amount\":18,\"grand_total\":198}\nExample B answer: {\"invoice_id\":\"EX-B\",\"status\":\"INVALID\",\"corrections\":[{\"field\":\"subtotal\",\"actual\":181,\"expected\":180}]}\nExample C invoice: {\"invoice_id\":\"EX-C\",\"lines\":[{\"line_id\":\"L01\",\"quantity\":2,\"unit_price\":100,\"discount_rate\":\"0.10\",\"vat_rate\":\"0.10\",\"line_total\":190}],\"subtotal\":181,\"vat_amount\":18,\"grand_total\":200}\nExample C answer: {\"invoice_id\":\"EX-C\",\"status\":\"INVALID\",\"corrections\":[{\"field\":\"lines.L01.line_total\",\"actual\":190,\"expected\":180},{\"field\":\"subtotal\",\"actual\":181,\"expected\":180},{\"field\":\"grand_total\",\"actual\":200,\"expected\":198}]}\nNow solve this new invoice only.\nInvoice:\n{}"
+}

@@ -1,0 +1,17 @@
+{
+  "invoice_note": "Replace {} following Invoice: with the public invoice JSON.",
+  "smoke_generation_config": "SDK default text response",
+  "final_generation_config": {
+    "response_mime_type": "application/json"
+  },
+  "model": "gemini-3.5-flash-lite",
+  "max_retries": 0,
+  "min_interval_seconds": 6,
+  "run_files": [
+    "results/smoke/run.json",
+    "datasets/run.json"
+  ],
+  "note": "TASK 05 smoke used default response format and the prompt without the Markdown-fence instruction; final added that instruction and JSON MIME.",
+  "final_prompt_with_empty_invoice": "Reconcile this synthetic invoice. Trusted source fields are quantity, unit_price, discount_rate and vat_rate. All currency is integer VND. Compute each line_total as quantity * unit_price * (1 - discount_rate), rounded to integer using ROUND_HALF_UP. Compute each line VAT from the correct rounded line_total times vat_rate, rounded the same way. subtotal is the sum of correct line totals; vat_amount is the sum of rounded line VAT; grand_total is subtotal plus vat_amount. Compare each displayed computed field with its independently computed value. Only line_total, subtotal, vat_amount and grand_total may be corrected. Return only a JSON object without Markdown fences with exactly invoice_id, status (VALID or INVALID), and corrections. Each correction has field, actual and expected; amounts must be integers. A line field path is lines.L01.line_total, using its line_id. Include every wrong field exactly once and no correct field. For a valid invoice return VALID and an empty corrections list.\nInvoice:\n{}",
+  "smoke_prompt_with_empty_invoice": "Reconcile this synthetic invoice. Trusted source fields are quantity, unit_price, discount_rate and vat_rate. All currency is integer VND. Compute each line_total as quantity * unit_price * (1 - discount_rate), rounded to integer using ROUND_HALF_UP. Compute each line VAT from the correct rounded line_total times vat_rate, rounded the same way. subtotal is the sum of correct line totals; vat_amount is the sum of rounded line VAT; grand_total is subtotal plus vat_amount. Compare each displayed computed field with its independently computed value. Only line_total, subtotal, vat_amount and grand_total may be corrected. Return only a JSON object with exactly invoice_id, status (VALID or INVALID), and corrections. Each correction has field, actual and expected; amounts must be integers. A line field path is lines.L01.line_total, using its line_id. Include every wrong field exactly once and no correct field. For a valid invoice return VALID and an empty corrections list.\nInvoice:\n{}"
+}

@@ -1,0 +1,5 @@
+{"sample_id": "001", "attempt": 1, "result": "response"}
+{"sample_id": "002", "attempt": 1, "result": "error", "error_type": "ServerError", "status_code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "transient": true}
+{"sample_id": "002", "attempt": 2, "result": "response"}
+{"sample_id": "003", "attempt": 1, "result": "response"}
+{"sample_id": "004", "attempt": 1, "result": "response"}

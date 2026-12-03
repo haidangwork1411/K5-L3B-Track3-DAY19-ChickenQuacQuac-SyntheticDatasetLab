@@ -1,0 +1,35 @@
+{
+  "planned_samples": 3,
+  "generated_samples": 3,
+  "accepted_samples": 0,
+  "rejected_samples": 3,
+  "api_failures": 0,
+  "unattempted_samples": 0,
+  "pass_rate": 0.0,
+  "by_difficulty": {
+    "easy": {
+      "planned": 1,
+      "generated": 1,
+      "accepted": 0,
+      "rejected": 1,
+      "api_failures": 0
+    },
+    "medium": {
+      "planned": 1,
+      "generated": 1,
+      "accepted": 0,
+      "rejected": 1,
+      "api_failures": 0
+    },
+    "hard": {
+      "planned": 1,
+      "generated": 1,
+      "accepted": 0,
+      "rejected": 1,
+      "api_failures": 0
+    }
+  },
+  "rejection_reasons": {
+    "invalid JSON: Expecting value: line 1 column 1 (char 0)": 3
+  }
+}

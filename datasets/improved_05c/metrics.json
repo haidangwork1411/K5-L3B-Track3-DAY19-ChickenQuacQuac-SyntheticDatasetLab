@@ -1,0 +1,38 @@
+{
+  "planned_samples": 15,
+  "generated_samples": 15,
+  "accepted_samples": 2,
+  "rejected_samples": 13,
+  "api_failures": 0,
+  "unattempted_samples": 0,
+  "pass_rate": 0.13333333333333333,
+  "by_difficulty": {
+    "easy": {
+      "planned": 5,
+      "generated": 5,
+      "accepted": 1,
+      "rejected": 4,
+      "api_failures": 0
+    },
+    "medium": {
+      "planned": 5,
+      "generated": 5,
+      "accepted": 1,
+      "rejected": 4,
+      "api_failures": 0
+    },
+    "hard": {
+      "planned": 5,
+      "generated": 5,
+      "accepted": 0,
+      "rejected": 5,
+      "api_failures": 0
+    }
+  },
+  "rejection_reasons": {
+    "status does not match ground truth": 9,
+    "incorrect actual or expected: subtotal": 1,
+    "extra correction: lines.L01.line_total": 2,
+    "extra correction: subtotal": 1
+  }
+}

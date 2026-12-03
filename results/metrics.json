@@ -1,0 +1,43 @@
+{
+  "planned_samples": 30,
+  "generated_samples": 30,
+  "accepted_samples": 0,
+  "rejected_samples": 30,
+  "api_failures": 0,
+  "unattempted_samples": 0,
+  "pass_rate": 0.0,
+  "by_difficulty": {
+    "easy": {
+      "planned": 10,
+      "generated": 10,
+      "accepted": 0,
+      "rejected": 10,
+      "api_failures": 0
+    },
+    "medium": {
+      "planned": 10,
+      "generated": 10,
+      "accepted": 0,
+      "rejected": 10,
+      "api_failures": 0
+    },
+    "hard": {
+      "planned": 10,
+      "generated": 10,
+      "accepted": 0,
+      "rejected": 10,
+      "api_failures": 0
+    }
+  },
+  "rejection_reasons": {
+    "extra correction: lines.L01.line_total": 8,
+    "extra correction: lines.L02.line_total": 1,
+    "incorrect actual or expected: subtotal": 1,
+    "status does not match ground truth": 14,
+    "incorrect actual or expected: lines.L01.line_total": 2,
+    "extra correction: grand_total": 1,
+    "extra correction: subtotal": 1,
+    "extra correction: vat_amount": 1,
+    "extra correction: lines.L03.line_total": 1
+  }
+}
